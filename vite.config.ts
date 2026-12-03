@@ -16,6 +16,7 @@ export default defineConfig({
           "react-vendor": ["react", "react-dom"],
           "motion-vendor": ["framer-motion"],
           "icons-vendor": ["lucide-react"],
+          "three-vendor": ["three"],
           "firebase-vendor": ["firebase/app", "firebase/auth", "firebase/firestore"],
         },
       },

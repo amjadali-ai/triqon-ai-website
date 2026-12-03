@@ -137,14 +137,34 @@ export interface FeedbackSubmissionInput {
   pageUrl: string;
 }
 
+export type AllowedServiceOption =
+  | "AI Solutions & Automation"
+  | "Software & Web Development"
+  | "Generative AI"
+  | "Data Science & Analytics"
+  | "Digital Marketing"
+  | "Partnership / General Inquiry";
+
+export interface ProjectInquiryInput {
+  fullName: string;
+  businessEmail: string;
+  companyName: string;
+  service: AllowedServiceOption;
+  serviceFocus: string;
+  estimatedBudget: string;
+  recipient: string;
+  description: string;
+  pageUrl: string;
+}
+
 const SAFE_ID_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789";
 
-function generateFeedbackId(): string {
+function generateDocId(prefix: string): string {
   let suffix = "";
   for (let i = 0; i < 8; i += 1) {
     suffix += SAFE_ID_CHARS[Math.floor(Math.random() * SAFE_ID_CHARS.length)];
   }
-  return `fb_${Date.now()}_${suffix}`;
+  return `${prefix}_${Date.now()}_${suffix}`;
 }
 
 export async function submitFeedbackToFirestore(
@@ -154,7 +174,7 @@ export async function submitFeedbackToFirestore(
     throw new Error("Firebase client SDK is not configured in this environment.");
   }
 
-  const feedbackId = generateFeedbackId();
+  const feedbackId = generateDocId("fb");
   const path = `feedback/${feedbackId}`;
   const safePageUrl = /^https?:\/\/.+/.test(input.pageUrl)
     ? input.pageUrl.slice(0, 500)
@@ -171,6 +191,39 @@ export async function submitFeedbackToFirestore(
       createdAt: serverTimestamp(),
     });
     return feedbackId;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
+  }
+}
+
+export async function submitProjectInquiryToFirestore(
+  input: ProjectInquiryInput
+): Promise<string> {
+  if (!db) {
+    throw new Error("Firebase client SDK is not configured in this environment.");
+  }
+
+  const inquiryId = generateDocId("inq");
+  const path = `inquiries/${inquiryId}`;
+  const safePageUrl = /^https?:\/\/.+/.test(input.pageUrl)
+    ? input.pageUrl.slice(0, 500)
+    : "https://triqonai.pages.dev/";
+
+  try {
+    await setDoc(doc(db, "inquiries", inquiryId), {
+      fullName: input.fullName.trim().slice(0, 120),
+      businessEmail: input.businessEmail.trim().slice(0, 254),
+      companyName: input.companyName.trim().slice(0, 120),
+      service: input.service,
+      serviceFocus: input.serviceFocus.trim().slice(0, 160),
+      estimatedBudget: input.estimatedBudget.trim().slice(0, 60),
+      recipient: input.recipient.trim().slice(0, 80) || "TRIQON AI General Inbox",
+      description: input.description.trim().slice(0, 3000),
+      pageUrl: safePageUrl,
+      status: "new",
+      createdAt: serverTimestamp(),
+    });
+    return inquiryId;
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, path);
   }

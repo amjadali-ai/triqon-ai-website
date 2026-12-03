@@ -74,6 +74,72 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidProjectInquiry(data) {
+      return data.keys().hasAll([
+          'fullName',
+          'businessEmail',
+          'companyName',
+          'service',
+          'serviceFocus',
+          'estimatedBudget',
+          'recipient',
+          'description',
+          'pageUrl',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName',
+          'businessEmail',
+          'companyName',
+          'service',
+          'serviceFocus',
+          'estimatedBudget',
+          'recipient',
+          'description',
+          'pageUrl',
+          'status',
+          'createdAt'
+        ])
+        && data.fullName is string
+        && data.fullName.size() >= 2
+        && data.fullName.size() <= 120
+        && data.businessEmail is string
+        && data.businessEmail.size() >= 5
+        && data.businessEmail.size() <= 254
+        && data.businessEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.companyName is string
+        && data.companyName.size() <= 120
+        && data['service'] is string
+        && data['service'].size() <= 60
+        && data['service'] in [
+          'AI Solutions & Automation',
+          'Software & Web Development',
+          'Generative AI',
+          'Data Science & Analytics',
+          'Digital Marketing',
+          'Partnership / General Inquiry'
+        ]
+        && data.serviceFocus is string
+        && data.serviceFocus.size() <= 160
+        && data.estimatedBudget is string
+        && data.estimatedBudget.size() <= 60
+        && data.recipient is string
+        && data.recipient.size() >= 1
+        && data.recipient.size() <= 80
+        && data.description is string
+        && data.description.size() >= 10
+        && data.description.size() <= 3000
+        && data.pageUrl is string
+        && data.pageUrl.size() >= 1
+        && data.pageUrl.size() <= 500
+        && data.pageUrl.matches('^https?://.*')
+        && data.status is string
+        && data.status.size() <= 20
+        && data.status in ['new', 'contacted', 'closed']
+        && data.createdAt is timestamp;
+    }
+
     match /feedback/{feedbackId} {
       // Strictly isolate visitor feedback PII (optional email) to verified admins only
       allow get: if isSignedIn() && isValidId(feedbackId) && isAdmin();
@@ -95,6 +161,29 @@ service cloud.firestore {
         && isAdmin();
 
       allow delete: if isSignedIn() && isValidId(feedbackId) && isAdmin();
+    }
+
+    match /inquiries/{inquiryId} {
+      // Strictly isolate prospective client PII (name, email, company, brief) to verified admins only
+      allow get: if isSignedIn() && isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Public project inquiry intake with strict schema, size, email regex, initial state, and server timestamp checks
+      allow create: if isValidId(inquiryId)
+        && isValidProjectInquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+
+      // Action-based status triage by verified admins only; all original inquiry fields remain immutable
+      allow update: if isSignedIn()
+        && isValidId(inquiryId)
+        && isValidProjectInquiry(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+        && incoming().createdAt == existing().createdAt
+        && (existing().status != 'closed' || isAdmin())
+        && isAdmin();
+
+      allow delete: if isSignedIn() && isValidId(inquiryId) && isAdmin();
     }
 
     match /admins/{adminId} {

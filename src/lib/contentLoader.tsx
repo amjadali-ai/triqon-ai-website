@@ -17,7 +17,14 @@ function mergeSiteContent(remote: unknown): SiteContent {
   return {
     company:
       candidate.company && typeof candidate.company === "object"
-        ? { ...DEFAULT_SITE_CONTENT.company, ...candidate.company }
+        ? {
+            ...DEFAULT_SITE_CONTENT.company,
+            ...candidate.company,
+            socials: {
+              ...DEFAULT_SITE_CONTENT.company.socials,
+              ...(candidate.company.socials || {}),
+            },
+          }
         : DEFAULT_SITE_CONTENT.company,
     hero:
       candidate.hero && typeof candidate.hero === "object"

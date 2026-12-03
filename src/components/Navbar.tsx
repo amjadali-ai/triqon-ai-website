@@ -7,10 +7,26 @@ export function Navbar() {
   const { company } = useSiteContent();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHash, setActiveHash] = useState<string>("");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+
+      const offset = window.scrollY + 140;
+      let current = "";
+      for (const item of NAV_LINKS) {
+        const id = item.href.replace("#", "");
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= offset) {
+          current = item.href;
+        }
+      }
+      setActiveHash(current);
+    };
+
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -48,6 +64,7 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4 sm:gap-8 py-3">
+        {/* Zone 1: Brand lockup */}
         <a
           href="#home"
           onClick={() => setMobileOpen(false)}
@@ -67,27 +84,37 @@ export function Navbar() {
           </span>
         </a>
 
+        {/* Zone 2: 5 concise single-line text nav links */}
         <nav
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-7"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-ink-secondary hover:text-forest transition-colors py-1.5 whitespace-nowrap shrink-0 border-b-2 border-transparent hover:border-forest/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest rounded-sm"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeHash === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`text-sm font-medium transition-colors py-1.5 whitespace-nowrap shrink-0 border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest rounded-sm ${
+                  isActive
+                    ? "text-forest border-forest"
+                    : "text-ink-secondary hover:text-forest border-transparent hover:border-forest/40"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
+        {/* Zone 3: Single Primary Action */}
         <div className="hidden lg:flex items-center shrink-0">
           <a
             href="#contact"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest text-ivory text-sm font-semibold hover:bg-forest-dark transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
           >
-            Message Us
+            Start Your Project
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
@@ -119,8 +146,15 @@ export function Navbar() {
           <nav
             id="mobile-nav-menu"
             aria-label="Mobile Navigation"
-            className="relative z-50 lg:hidden border-t border-ivory-border bg-ivory-light px-4 sm:px-6 py-4 space-y-1 shadow-lg"
+            className="relative z-50 lg:hidden border-t border-ivory-border bg-ivory-light px-4 sm:px-6 py-4 space-y-1 shadow-lg max-h-[calc(100vh-64px)] overflow-y-auto"
           >
+            <a
+              href="#about"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center min-h-[44px] px-3.5 rounded-lg text-base font-medium text-ink hover:text-forest hover:bg-ivory transition-colors"
+            >
+              About
+            </a>
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -132,9 +166,16 @@ export function Navbar() {
               </a>
             ))}
             <a
+              href="#automation-demo"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center min-h-[44px] px-3.5 rounded-lg text-base font-medium text-ink-secondary hover:text-forest hover:bg-ivory transition-colors"
+            >
+              Interactive AI Demo
+            </a>
+            <a
               href="#feedback"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center min-h-[44px] px-3.5 rounded-lg text-base font-medium text-ink-secondary hover:text-forest hover:bg-ivory transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+              className="flex items-center min-h-[44px] px-3.5 rounded-lg text-base font-medium text-ink-secondary hover:text-forest hover:bg-ivory transition-colors"
             >
               Website Feedback
             </a>
@@ -144,7 +185,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-forest text-ivory text-sm font-semibold hover:bg-forest-dark transition-colors"
               >
-                Message Us
+                Start Your Project
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
               <a

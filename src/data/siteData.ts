@@ -1,10 +1,17 @@
 import rawContent from "@/content/siteContent.json";
 
+export interface CompanySocials {
+  linkedin: string;
+  facebook: string;
+  instagram: string;
+}
+
 export interface CompanyInfo {
   name: string;
   tagline: string;
   email: string;
   websiteUrl: string;
+  socials: CompanySocials;
   footerSummary: string;
 }
 
@@ -49,7 +56,9 @@ export interface ServiceCategory {
   number: string;
   title: string;
   topicLabel: string;
+  priority?: boolean;
   summary: string;
+  benefits?: string[];
   capabilities: string[];
   accent: "forest" | "sage" | "terracotta";
 }
@@ -60,7 +69,13 @@ export interface ProfessionalProject {
   organization: string;
   attribution: string;
   category: "Professional Experience";
+  statusLabel?: string;
+  previewType?: "voice-ai" | "saas-portal" | "rag-engine";
   description: string;
+  problem?: string;
+  solution?: string;
+  businessValue?: string;
+  resultsNote?: string;
   stack: string[];
   highlights: string[];
 }
@@ -68,8 +83,13 @@ export interface ProfessionalProject {
 export interface GitHubRepository {
   name: string;
   owner: string;
+  statusLabel?: string;
+  previewType?: "ai-mentor" | "web-platform";
   url: string;
   description: string;
+  problem?: string;
+  solution?: string;
+  businessValue?: string;
   language: string;
   topics: string[];
 }
@@ -109,11 +129,11 @@ export interface SiteContent {
 }
 
 export const NAV_LINKS = [
-  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Process", href: "#process" },
   { label: "Projects", href: "#projects" },
   { label: "Founders", href: "#team" },
-  { label: "Contact", href: "#contact" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export const DEFAULT_SITE_CONTENT: SiteContent = rawContent as SiteContent;

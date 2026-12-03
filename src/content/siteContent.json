@@ -4,55 +4,60 @@
     "tagline": "Intelligence · Innovation · Impact",
     "email": "triqonai@gmail.com",
     "websiteUrl": "https://triqonai.pages.dev/",
-    "footerSummary": "A newly founded AI and digital solutions company building practical automation, generative AI applications, data science, and digital marketing for businesses and individuals."
+    "socials": {
+      "linkedin": "https://www.linkedin.com/company/triqon-ai/",
+      "facebook": "https://www.facebook.com/share/19ziGRr7EF/",
+      "instagram": "https://www.instagram.com/triqonai?cnvx=ZzhmdmdlNXlzMWs4"
+    },
+    "footerSummary": "A technology company delivering practical AI automation, custom software and web development, generative AI, data science, and digital marketing for businesses, startups, and international clients."
   },
   "hero": {
     "eyebrow": "TRIQON AI · Intelligence · Innovation · Impact",
-    "headlinePrefix": "Building Intelligence.",
-    "headlineAccent": "Creating Possibilities.",
-    "lead": "We build practical AI software, generative AI systems, workflow automation, and digital marketing solutions that help businesses operate clearly and grow.",
-    "sublead": "TRIQON AI is a newly founded technology company led by three co-founders—combining four years of production AI engineering experience with modern web development and digital growth.",
-    "primaryCta": "Start a Conversation",
-    "secondaryCta": "Explore Projects",
-    "cardHeader": "Core Service Pillars",
+    "headlinePrefix": "Practical AI & Software",
+    "headlineAccent": "Engineered for Growth.",
+    "lead": "We design and build AI automation, custom software and web applications, generative AI systems, data science solutions, and digital marketing for businesses, startups, and international teams.",
+    "sublead": "Led by three co-founders uniting four years of production AI engineering with full-stack software development and digital growth—focused on dependable systems built around real operational workflows.",
+    "primaryCta": "Start Your Project",
+    "secondaryCta": "Explore Our Services",
+    "cardHeader": "Interactive Architecture",
     "highlights": [
       {
-        "label": "01 · Services",
-        "value": "AI Automation, GenAI, Data Science & Digital Marketing"
+        "label": "01 · Core Pillars",
+        "value": "AI Automation, Custom Software, GenAI, Data Science & Growth"
       },
       {
-        "label": "02 · Founding Team",
-        "value": "New Venture · Led by 3 Co-Founders"
+        "label": "02 · Delivery Model",
+        "value": "Direct Co-Founder Engineering · Remote & International Ready"
       },
       {
         "label": "03 · Direct Access",
-        "value": "Company Email, WhatsApp & Phone Support"
+        "value": "Structured Project Inquiries, Company Email & WhatsApp"
       }
     ]
   },
   "about": {
     "eyebrow": "About TRIQON AI",
-    "heading": "Practical AI engineering and digital growth, built from the ground up.",
-    "description": "TRIQON AI brings together three co-founders with a clear focus: turning modern AI engineering, workflow automation, and digital marketing into dependable tools that organizations and individuals can actually use.",
-    "audienceTag": "Built for businesses, startups, and individuals",
+    "heading": "AI engineering, custom software, and digital growth—built with clarity from day one.",
+    "description": "TRIQON AI brings together three co-founders around a straightforward standard: build software, automation, and digital growth systems that solve concrete operational problems without unnecessary complexity or hype.",
+    "audienceTag": "Built for businesses, startups, and international clients",
     "visionTitle": "Our Vision",
-    "visionText": "To become a trusted technology partner delivering practical, understandable AI and digital solutions for businesses and individuals.",
+    "visionText": "To become a trusted global technology partner delivering clear, dependable AI, software, and digital solutions that teams rely on every day.",
     "missionTitle": "Our Mission",
-    "missionText": "To make intelligent technology more accessible by building reliable software, automation, and digital growth systems grounded in real operational needs.",
-    "approachTitle": "Our Approach & Commitment",
-    "approachText": "We start with the problem, not the hype. By combining disciplined software architecture, transparent communication, and measurable workflow fit, we build tools designed to work reliably in everyday operations.",
+    "missionText": "To turn modern AI engineering, full-stack software development, and data-driven marketing into practical systems tailored to real business workflows.",
+    "approachTitle": "How We Work",
+    "approachText": "Every engagement starts with understanding your workflow, data, and business goals—not forcing trendy tools where simpler engineering works better. We combine clean architecture, transparent milestones, and human-in-the-loop reliability.",
     "audiences": [
       {
-        "title": "Businesses Adopting AI",
-        "detail": "Organizations seeking practical automation, workflow optimization, internal knowledge assistants, and stronger digital reach."
+        "title": "Growing Businesses",
+        "detail": "Organizations automating repetitive operations, upgrading customer support, modernizing web software, and expanding digital reach."
       },
       {
-        "title": "Startups & Entrepreneurs",
-        "detail": "Founders building AI-powered products who need clean engineering, retrieval pipelines, and dependable delivery."
+        "title": "Startups & Founders",
+        "detail": "Product teams needing full-stack web applications, scalable APIs, RAG pipelines, and responsive engineering execution."
       },
       {
-        "title": "Individuals Exploring AI",
-        "detail": "Builders and professionals looking for accessible, real-world intelligent tools and productivity software."
+        "title": "International Teams",
+        "detail": "Remote-first clients looking for direct technical communication, clear documentation, and maintainable software delivery."
       }
     ]
   },
@@ -62,54 +67,108 @@
       "number": "01",
       "title": "AI Solutions & Automation",
       "topicLabel": "AI Solutions & Automation",
-      "summary": "Designing practical automation systems that connect language models with existing operational tools and reduce manual bottlenecks.",
+      "priority": true,
+      "summary": "Practical automation systems that connect language models, internal databases, and business tools to eliminate repetitive manual bottlenecks.",
+      "benefits": [
+        "Streamline repetitive operational tasks with dependable automated pipelines",
+        "Connect AI workflows cleanly with existing CRMs, inboxes, and business APIs",
+        "Keep human review checkpoints in place for sensitive decisions"
+      ],
       "capabilities": [
         "Intelligent business workflows",
-        "AI-powered task and process automation",
-        "Custom AI assistants and agents",
-        "Business process optimization"
+        "AI-powered task automation",
+        "Custom AI assistants",
+        "Business process optimization",
+        "AI system integration",
+        "Customer support automation"
       ],
       "accent": "forest"
     },
     {
-      "id": "generative-ai",
+      "id": "software-dev",
       "number": "02",
-      "title": "Generative AI",
-      "topicLabel": "Generative AI & RAG",
-      "summary": "Building grounded, domain-aware generative applications that reason over private knowledge bases with reliable retrieval.",
+      "title": "Software & Web Development",
+      "topicLabel": "Software & Web Development",
+      "priority": true,
+      "summary": "End-to-end custom software, responsive web platforms, and scalable backend APIs engineered for performance, maintainability, and business growth.",
+      "benefits": [
+        "Clean full-stack architectures built for everyday operational reliability",
+        "Responsive, fast-loading websites and web apps across desktop and mobile",
+        "Structured APIs and ongoing maintenance that grow alongside your team"
+      ],
       "capabilities": [
-        "Large Language Model applications",
-        "Retrieval-Augmented Generation (RAG)",
-        "AI chatbots and knowledge assistants",
-        "Custom AI-powered web applications"
+        "Custom software development",
+        "Full-stack web development",
+        "Business web applications",
+        "Responsive website development",
+        "Backend development",
+        "API development and integration",
+        "AI-powered software applications",
+        "Software maintenance and optimization"
       ],
       "accent": "terracotta"
     },
     {
-      "id": "data-science",
+      "id": "generative-ai",
       "number": "03",
-      "title": "Data Science",
-      "topicLabel": "Data Science & ML",
-      "summary": "Turning structured and operational datasets into clear analytical models, forecasts, and decision-ready software.",
+      "title": "Generative AI",
+      "topicLabel": "Generative AI",
+      "priority": false,
+      "summary": "Grounded, domain-aware generative applications that reason over private company documentation and knowledge bases with accurate retrieval.",
+      "benefits": [
+        "Answer customer and internal questions directly from verified documents",
+        "Reduce knowledge lookup friction across teams and support desks",
+        "Deploy controllable LLM interfaces tailored to your domain rules"
+      ],
       "capabilities": [
-        "Exploratory data analysis and reporting",
+        "LLM-powered applications",
+        "Retrieval-Augmented Generation (RAG)",
+        "AI chatbots",
+        "Intelligent knowledge assistants",
+        "Custom generative AI solutions"
+      ],
+      "accent": "forest"
+    },
+    {
+      "id": "data-science",
+      "number": "04",
+      "title": "Data Science & Analytics",
+      "topicLabel": "Data Science & Analytics",
+      "priority": false,
+      "summary": "Transforming operational and customer datasets into exploratory analyses, predictive models, and decision-ready visual reporting.",
+      "benefits": [
+        "Turn scattered operational data into clear, structured visibility",
+        "Identify patterns and forecast demand using applied machine learning",
+        "Support leadership decisions with interpretable dashboards and metrics"
+      ],
+      "capabilities": [
+        "Exploratory data analysis",
         "Predictive modeling",
-        "Applied machine learning systems",
-        "Decision-ready operational insights"
+        "Applied machine learning",
+        "Data visualization",
+        "Business intelligence and actionable insights"
       ],
       "accent": "sage"
     },
     {
       "id": "digital-marketing",
-      "number": "04",
+      "number": "05",
       "title": "Digital Marketing",
-      "topicLabel": "Digital Marketing & Growth",
-      "summary": "Growing brand visibility and qualified leads through structured digital marketing strategies, search optimization, and AI-assisted content workflows.",
+      "topicLabel": "Digital Marketing",
+      "priority": false,
+      "summary": "Structured digital growth combining search visibility, social media presence, content strategy, and analytics to generate qualified inquiries.",
+      "benefits": [
+        "Strengthen search engine visibility and organic discoverability",
+        "Align social channels and content strategy with clear audience intent",
+        "Track campaign and funnel performance with transparent analytics"
+      ],
       "capabilities": [
-        "Social media and brand growth",
-        "SEO and search visibility",
-        "AI-assisted content and campaign planning",
-        "Lead generation and conversion strategy"
+        "Social media marketing",
+        "Search engine optimization",
+        "Content strategy",
+        "Campaign planning",
+        "Lead generation strategy",
+        "Marketing analytics"
       ],
       "accent": "terracotta"
     }
@@ -121,7 +180,13 @@
       "organization": "The Buildwick Inc",
       "attribution": "Individual Experience — Faizan Haider",
       "category": "Professional Experience",
+      "statusLabel": "Prior Individual Production Experience",
+      "previewType": "voice-ai",
       "description": "An AI-powered enterprise phone system and revenue-cycle-management platform for dental practices, built with Amazon Connect and LLMs.",
+      "problem": "Dental practices manage high volumes of patient calls, scheduling updates, and billing inquiries that create front-desk bottlenecks and delayed revenue-cycle follow-ups.",
+      "solution": "Engineered enterprise telephony routing on Amazon Connect combined with LLM-assisted voice workflows tailored to dental practice revenue-cycle operations.",
+      "businessValue": "Demonstrates production capability in cloud telephony, AWS serverless infrastructure, and domain-specific LLM workflow integration.",
+      "resultsNote": "Delivered as part of Faizan Haider's prior individual engineering role (not a TRIQON AI client contract).",
       "stack": [
         "Amazon Connect",
         "LLMs",
@@ -140,7 +205,13 @@
       "organization": "Healthcare SaaS",
       "attribution": "Individual Experience — Faizan Haider",
       "category": "Professional Experience",
+      "statusLabel": "Prior Individual Production Experience",
+      "previewType": "saas-portal",
       "description": "A clinic and pharmacy SaaS platform designed for the Pakistani healthcare market.",
+      "problem": "Independent clinics and pharmacies often rely on fragmented manual records across patient visits, prescriptions, and dispensary operations.",
+      "solution": "Architected a unified web-based clinic and pharmacy management platform structured around local clinical and dispensary workflows.",
+      "businessValue": "Demonstrates hands-on experience designing multi-module operational SaaS software for real healthcare environments.",
+      "resultsNote": "Built during Faizan Haider's prior individual experience (not a TRIQON AI client contract).",
       "stack": [
         "SaaS Architecture",
         "Healthcare Workflows",
@@ -158,7 +229,13 @@
       "organization": "Techlabz",
       "attribution": "Individual Experience — Faizan Haider",
       "category": "Professional Experience",
+      "statusLabel": "Prior Individual Production Experience",
+      "previewType": "rag-engine",
       "description": "A production retrieval system using Groq, Pinecone, and Google embeddings to answer company and product queries over internal documentation.",
+      "problem": "Teams lose time searching across scattered internal product specs and company documentation, while standard chatbots risk hallucinating ungrounded answers.",
+      "solution": "Implemented a low-latency Retrieval-Augmented Generation pipeline pairing Google embeddings and Pinecone vector indexing with Groq inference.",
+      "businessValue": "Demonstrates production readiness in grounded knowledge assistants, vector search indexing, and fast LLM retrieval pipelines.",
+      "resultsNote": "Engineered during Faizan Haider's prior individual role (not a TRIQON AI client contract).",
       "stack": [
         "Groq",
         "Pinecone",
@@ -176,26 +253,38 @@
     {
       "name": "My-AI-Mentor",
       "owner": "Amjad Ali",
+      "statusLabel": "Open-Source Working Application",
+      "previewType": "ai-mentor",
       "url": "https://github.com/amjadali-ai/My-AI-Mentor",
       "description": "AI-powered personal mentor and productivity automation app built with Google Gemini, React, TypeScript, and IndexedDB for goal tracking and daily workflows.",
+      "problem": "Individuals managing complex learning and daily goals often struggle to keep structured plans, reflections, and AI guidance in one local-first workspace.",
+      "solution": "Built a React and TypeScript web application integrating Google Gemini with browser IndexedDB persistence for structured goal planning and AI-guided productivity.",
+      "businessValue": "Publicly inspectable code demonstrating frontend engineering, AI API integration, and client-side state architecture.",
       "language": "TypeScript · React",
       "topics": [
         "AI Automation",
         "Generative AI",
         "Google Gemini",
-        "React"
+        "React",
+        "IndexedDB"
       ]
     },
     {
       "name": "triqon-ai-website",
-      "owner": "Amjad Ali",
+      "owner": "Amjad Ali · TRIQON AI",
+      "statusLabel": "Internal Production Website",
+      "previewType": "web-platform",
       "url": "https://github.com/amjadali-ai/triqon-ai-website",
-      "description": "Official TRIQON AI company website built with React, TypeScript, Tailwind CSS, and Vite to present our AI automation, generative AI, data science, and digital marketing services.",
-      "language": "TypeScript · React",
+      "description": "Official TRIQON AI web platform built with React, TypeScript, Three.js, Tailwind CSS, Vite, and serverless Firestore intake APIs.",
+      "problem": "TRIQON AI needed a fast, transparent, conversion-ready web platform presenting services, interactive workflows, and verified lead/feedback intake.",
+      "solution": "Engineered a responsive single-page application with lazy-loaded 3D graphics, interactive service discovery, Firestore-backed inquiry intake, and structured SEO.",
+      "businessValue": "Live public benchmark of TRIQON AI's web engineering quality, accessibility discipline, and performance standards.",
+      "language": "TypeScript · React · Three.js",
       "topics": [
         "TRIQON AI",
         "React",
-        "Digital Marketing",
+        "Three.js",
+        "Firestore",
         "Vite"
       ]
     }
@@ -256,28 +345,28 @@
   "principles": [
     {
       "number": "01",
-      "title": "Practical Innovation",
-      "description": "We focus on AI that solves real operational problems cleanly, prioritizing measurable usefulness over hype."
+      "title": "Practical Engineering First",
+      "description": "We build software and AI systems that solve concrete operational problems cleanly, prioritizing measurable usefulness over buzzwords."
     },
     {
       "number": "02",
-      "title": "Intelligent Problem Solving",
-      "description": "Every system starts with clear problem framing—combining retrieval, automation, and software engineering where each fits best."
+      "title": "Transparent Scope & Ownership",
+      "description": "Every project begins with clear requirements, realistic timelines, and honest communication—never exaggerated claims or hidden complexity."
     },
     {
       "number": "03",
-      "title": "Continuous Learning",
-      "description": "AI evolves rapidly. We stay grounded in ongoing research, experimentation, and hands-on engineering discipline."
+      "title": "Maintainable Architecture",
+      "description": "From FastAPI and cloud backends to React web apps and RAG pipelines, we write clean, documented code your team can rely on long-term."
     },
     {
       "number": "04",
-      "title": "Collaborative Development",
-      "description": "We work closely with businesses, startups, and individuals to shape solutions around actual workflows and needs."
+      "title": "Human-in-the-Loop Reliability",
+      "description": "We design AI automation with clear validation checks, fallback handling, and human review points where business accuracy matters most."
     },
     {
       "number": "05",
-      "title": "Responsible Technology",
-      "description": "We believe intelligent tools should be transparent, reliable, and built with clear accountability."
+      "title": "Direct Co-Founder Collaboration",
+      "description": "You work directly with the engineers and co-founders planning and building your solution—keeping feedback loops short and accountable."
     }
   ]
 }

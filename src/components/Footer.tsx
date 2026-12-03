@@ -1,6 +1,19 @@
 import { Linkedin, Github, Mail, MessageCircle, Phone } from "lucide-react";
-import { NAV_LINKS } from "@/data/siteData";
 import { useSiteContent } from "@/lib/contentLoader";
+import { CompanySocialLinks } from "@/components/SocialIcons";
+
+const FOOTER_NAV_LINKS = [
+  { label: "Services", href: "#services" },
+  { label: "Service Explorer", href: "#explorer" },
+  { label: "AI Workflow Demo", href: "#automation-demo" },
+  { label: "Industries", href: "#industries" },
+  { label: "Projects", href: "#projects" },
+  { label: "Development Process", href: "#process" },
+  { label: "Founders", href: "#team" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Start a Project", href: "#contact" },
+  { label: "Website Feedback", href: "#feedback" },
+];
 
 export function Footer() {
   const { company, founders } = useSiteContent();
@@ -30,9 +43,9 @@ export function Footer() {
               {company.footerSummary}
             </p>
 
-            <div className="pt-2 space-y-1.5">
+            <div className="pt-2 space-y-2">
               <p className="text-xs font-mono tracking-[0.12em] text-ink-muted">
-                General Company Contact
+                Official Contact &amp; Socials
               </p>
               <a
                 href={`mailto:${company.email}`}
@@ -41,6 +54,9 @@ export function Footer() {
                 <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                 {company.email}
               </a>
+              <div className="pt-1">
+                <CompanySocialLinks variant="compact" includeEmail={false} />
+              </div>
             </div>
 
             <p className="text-xs font-mono tracking-[0.12em] text-terracotta-dark pt-1">
@@ -50,27 +66,19 @@ export function Footer() {
 
           <div className="md:col-span-3 space-y-3 min-w-0">
             <h3 className="text-xs font-mono tracking-[0.12em] text-ink-muted">
-              Navigation
+              Explore
             </h3>
-            <ul className="space-y-1.5">
-              {NAV_LINKS.map((link) => (
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-1">
+              {FOOTER_NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center min-h-[40px] sm:min-h-[32px] text-sm text-ink-secondary hover:text-forest transition-colors"
+                    className="inline-flex items-center min-h-[38px] sm:min-h-[30px] text-sm text-ink-secondary hover:text-forest transition-colors"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#feedback"
-                  className="inline-flex items-center min-h-[40px] sm:min-h-[32px] text-sm text-ink-secondary hover:text-forest transition-colors"
-                >
-                  Website Feedback
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -85,7 +93,9 @@ export function Footer() {
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-ivory-border/70 last:border-b-0 last:pb-0"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-ink">{founder.name}</p>
+                    <p className="text-sm font-semibold text-ink">
+                      {founder.name}
+                    </p>
                     <p className="text-xs font-mono text-ink-muted tabular-nums">
                       {founder.phone}
                     </p>
@@ -149,9 +159,12 @@ export function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-muted">
-          <p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {company.name}. All rights reserved.
+          </p>
           <p className="font-mono">
-            AI Automation · Generative AI · Data Science · Digital Marketing
+            AI Automation · Software &amp; Web Development · Generative AI · Data
+            Science · Digital Marketing
           </p>
         </div>
       </div>

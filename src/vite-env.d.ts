@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_FEEDBACK_ENDPOINT?: string;
+  readonly VITE_INQUIRY_ENDPOINT?: string;
   readonly VITE_CMS_CONTENT_URL?: string;
   readonly VITE_FIREBASE_API_KEY?: string;
   readonly VITE_FIREBASE_PROJECT_ID?: string;
